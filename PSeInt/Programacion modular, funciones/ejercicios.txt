@@ -1,0 +1,8 @@
+las variables del almacenamiento de datos pueden ser diferentes a las de retorno
+
+
+3. desarrolla un programa que defina una variable real llamada "precio" y asigna un valor decimal a esta variable que represente el precio de un articulo. Luego, muestra un mensaje que diga "El precio del articulo es $X" donde X es el valor de la variable "precio".
+
+4. Crea un programa que declare una variable booleana llamada "es_estudiante". Asigna un valor verdadero o falso a esta variable para indicar si el usuario es estudiante o no. Luego muestra un mensaje que diga: ¿Es usted estudiante? [verdadero/falso] X, donde X es el valor de la variable "es_estudiante".
+
+5. Escribe un programa en PEsInt que defina una variable de carácter llamada "letra". Asigna una letra de alfabeto a esta variable y luego muestra un mensaje que diga: "La letra asignada es X" donde X es el valor de la variable "letra"
