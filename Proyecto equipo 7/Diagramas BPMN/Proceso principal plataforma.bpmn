@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definiciones_Plataforma" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Equipo 7" exporterVersion="1.0">
+  <bpmn:collaboration id="Colaboracion_Plataforma">
+    <bpmn:participant id="Pool_Plataforma" name="Proceso principal de la plataforma" processRef="Proceso_Principal" />
+    <bpmn:textAnnotation id="Nota_Previa">
+      <bpmn:text>Antes de este proceso: cada aprendiz activa su cuenta con el correo institucional, el equipo se crea y todos firman el acuerdo de equipo. El nombre de la plataforma está por definir.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:collaboration>
+  <bpmn:process id="Proceso_Principal" name="Proceso principal de la plataforma" isExecutable="false">
+    <bpmn:laneSet id="Carriles">
+      <bpmn:lane id="Carril_Empresario" name="Empresario">
+        <bpmn:flowNodeRef>T_MeInteresa</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Carril_Equipo" name="Equipo de aprendices">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_SubirAvance</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_MejorarProyecto</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Responder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_Trabajo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_FirmarAcuerdo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin_Acuerdo</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Carril_Plataforma" name="Plataforma">
+        <bpmn:flowNodeRef>T_AsignarRevisores</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Publicar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_Paralelo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin_Contacto</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Carril_Revisores" name="Aprendices revisores">
+        <bpmn:flowNodeRef>T_RevisarRubrica</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Carril_Moderador" name="Moderador">
+        <bpmn:flowNodeRef>T_ValidarRevision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_RevisionValida</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_RevisarPublicacion</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_Aprobada</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Carril_Instructor" name="Instructor">
+        <bpmn:flowNodeRef>T_Calificar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin_Calificado</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio" name="Inicio">
+      <bpmn:outgoing>F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="T_SubirAvance" name="Sube un avance y cómo probarlo">
+      <bpmn:incoming>F01</bpmn:incoming>
+      <bpmn:outgoing>F02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="T_AsignarRevisores" name="Asigna 2 o 3 revisores al azar">
+      <bpmn:incoming>F02</bpmn:incoming>
+      <bpmn:outgoing>F03</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="T_RevisarRubrica" name="Revisan con la rúbrica, sin su nombre">
+      <bpmn:incoming>F03</bpmn:incoming>
+      <bpmn:incoming>F06</bpmn:incoming>
+      <bpmn:outgoing>F04</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_ValidarRevision" name="Valida la revisión antes de mostrarla">
+      <bpmn:incoming>F04</bpmn:incoming>
+      <bpmn:outgoing>F05</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_RevisionValida" name="¿Revisión válida?" gatewayDirection="Diverging">
+      <bpmn:incoming>F05</bpmn:incoming>
+      <bpmn:outgoing>F06</bpmn:outgoing>
+      <bpmn:outgoing>F07</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_MejorarProyecto" name="Mejora el proyecto y su página">
+      <bpmn:incoming>F07</bpmn:incoming>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F08</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_RevisarPublicacion" name="Revisa la publicación">
+      <bpmn:incoming>F08</bpmn:incoming>
+      <bpmn:outgoing>F09</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_Aprobada" name="¿Aprobada?" gatewayDirection="Diverging">
+      <bpmn:incoming>F09</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="T_Publicar" name="Publica en la tienda">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:parallelGateway id="G_Paralelo" gatewayDirection="Diverging">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="T_Calificar" name="Califica de 1 a 5 estrellas">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Fin_Calificado" name="Proyecto calificado">
+      <bpmn:incoming>F15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="T_MeInteresa" name="Busca en la tienda y envía “Me interesa”">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_Responder" name="Recibe el aviso y responde al empresario">
+      <bpmn:incoming>F16</bpmn:incoming>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_Trabajo" name="¿Acuerdan un trabajo?" gatewayDirection="Diverging">
+      <bpmn:incoming>F17</bpmn:incoming>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_FirmarAcuerdo" name="Firman el acuerdo de trabajo">
+      <bpmn:incoming>F18</bpmn:incoming>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Fin_Acuerdo" name="Acuerdo firmado">
+      <bpmn:incoming>F20</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Fin_Contacto" name="Contacto registrado">
+      <bpmn:incoming>F19</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F01" sourceRef="Inicio" targetRef="T_SubirAvance" />
+    <bpmn:sequenceFlow id="F02" sourceRef="T_SubirAvance" targetRef="T_AsignarRevisores" />
+    <bpmn:sequenceFlow id="F03" sourceRef="T_AsignarRevisores" targetRef="T_RevisarRubrica" />
+    <bpmn:sequenceFlow id="F04" sourceRef="T_RevisarRubrica" targetRef="T_ValidarRevision" />
+    <bpmn:sequenceFlow id="F05" sourceRef="T_ValidarRevision" targetRef="G_RevisionValida" />
+    <bpmn:sequenceFlow id="F06" name="No" sourceRef="G_RevisionValida" targetRef="T_RevisarRubrica" />
+    <bpmn:sequenceFlow id="F07" name="Sí" sourceRef="G_RevisionValida" targetRef="T_MejorarProyecto" />
+    <bpmn:sequenceFlow id="F08" sourceRef="T_MejorarProyecto" targetRef="T_RevisarPublicacion" />
+    <bpmn:sequenceFlow id="F09" sourceRef="T_RevisarPublicacion" targetRef="G_Aprobada" />
+    <bpmn:sequenceFlow id="F10" name="No" sourceRef="G_Aprobada" targetRef="T_MejorarProyecto" />
+    <bpmn:sequenceFlow id="F11" name="Sí" sourceRef="G_Aprobada" targetRef="T_Publicar" />
+    <bpmn:sequenceFlow id="F12" sourceRef="T_Publicar" targetRef="G_Paralelo" />
+    <bpmn:sequenceFlow id="F13" sourceRef="G_Paralelo" targetRef="T_MeInteresa" />
+    <bpmn:sequenceFlow id="F14" sourceRef="G_Paralelo" targetRef="T_Calificar" />
+    <bpmn:sequenceFlow id="F15" sourceRef="T_Calificar" targetRef="Fin_Calificado" />
+    <bpmn:sequenceFlow id="F16" sourceRef="T_MeInteresa" targetRef="T_Responder" />
+    <bpmn:sequenceFlow id="F17" sourceRef="T_Responder" targetRef="G_Trabajo" />
+    <bpmn:sequenceFlow id="F18" name="Sí" sourceRef="G_Trabajo" targetRef="T_FirmarAcuerdo" />
+    <bpmn:sequenceFlow id="F19" name="No" sourceRef="G_Trabajo" targetRef="Fin_Contacto" />
+    <bpmn:sequenceFlow id="F20" sourceRef="T_FirmarAcuerdo" targetRef="Fin_Acuerdo" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagrama_Plataforma" name="Proceso principal">
+    <bpmndi:BPMNPlane id="Plano_Plataforma" bpmnElement="Colaboracion_Plataforma">
+      <bpmndi:BPMNShape id="Pool_Plataforma_di" bpmnElement="Pool_Plataforma" isHorizontal="true">
+        <dc:Bounds x="100" y="60" width="1620" height="780" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Carril_Empresario_di" bpmnElement="Carril_Empresario" isHorizontal="true">
+        <dc:Bounds x="130" y="60" width="1590" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Carril_Equipo_di" bpmnElement="Carril_Equipo" isHorizontal="true">
+        <dc:Bounds x="130" y="190" width="1590" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Carril_Plataforma_di" bpmnElement="Carril_Plataforma" isHorizontal="true">
+        <dc:Bounds x="130" y="320" width="1590" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Carril_Revisores_di" bpmnElement="Carril_Revisores" isHorizontal="true">
+        <dc:Bounds x="130" y="450" width="1590" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Carril_Moderador_di" bpmnElement="Carril_Moderador" isHorizontal="true">
+        <dc:Bounds x="130" y="580" width="1590" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Carril_Instructor_di" bpmnElement="Carril_Instructor" isHorizontal="true">
+        <dc:Bounds x="130" y="710" width="1590" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inicio_di" bpmnElement="Inicio">
+        <dc:Bounds x="192" y="237" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="188" y="278" width="44" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_SubirAvance_di" bpmnElement="T_SubirAvance">
+        <dc:Bounds x="270" y="215" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_AsignarRevisores_di" bpmnElement="T_AsignarRevisores">
+        <dc:Bounds x="270" y="345" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_RevisarRubrica_di" bpmnElement="T_RevisarRubrica">
+        <dc:Bounds x="270" y="475" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ValidarRevision_di" bpmnElement="T_ValidarRevision">
+        <dc:Bounds x="270" y="605" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_RevisionValida_di" bpmnElement="G_RevisionValida" isMarkerVisible="true">
+        <dc:Bounds x="445" y="620" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="420" y="675" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_MejorarProyecto_di" bpmnElement="T_MejorarProyecto">
+        <dc:Bounds x="570" y="215" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_RevisarPublicacion_di" bpmnElement="T_RevisarPublicacion">
+        <dc:Bounds x="570" y="605" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_Aprobada_di" bpmnElement="G_Aprobada" isMarkerVisible="true">
+        <dc:Bounds x="745" y="620" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="738" y="675" width="64" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Publicar_di" bpmnElement="T_Publicar">
+        <dc:Bounds x="870" y="345" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_Paralelo_di" bpmnElement="G_Paralelo">
+        <dc:Bounds x="1045" y="360" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Calificar_di" bpmnElement="T_Calificar">
+        <dc:Bounds x="1150" y="735" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fin_Calificado_di" bpmnElement="Fin_Calificado">
+        <dc:Bounds x="1332" y="757" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1300" y="797" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_MeInteresa_di" bpmnElement="T_MeInteresa">
+        <dc:Bounds x="1150" y="85" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Responder_di" bpmnElement="T_Responder">
+        <dc:Bounds x="1150" y="215" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_Trabajo_di" bpmnElement="G_Trabajo" isMarkerVisible="true">
+        <dc:Bounds x="1325" y="230" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1290" y="199" width="120" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_FirmarAcuerdo_di" bpmnElement="T_FirmarAcuerdo">
+        <dc:Bounds x="1440" y="215" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fin_Acuerdo_di" bpmnElement="Fin_Acuerdo">
+        <dc:Bounds x="1622" y="237" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1595" y="278" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fin_Contacto_di" bpmnElement="Fin_Contacto">
+        <dc:Bounds x="1332" y="367" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1300" y="408" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F01_di" bpmnElement="F01">
+        <di:waypoint x="228" y="255" />
+        <di:waypoint x="270" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F02_di" bpmnElement="F02">
+        <di:waypoint x="330" y="295" />
+        <di:waypoint x="330" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F03_di" bpmnElement="F03">
+        <di:waypoint x="330" y="425" />
+        <di:waypoint x="330" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F04_di" bpmnElement="F04">
+        <di:waypoint x="330" y="555" />
+        <di:waypoint x="330" y="605" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F05_di" bpmnElement="F05">
+        <di:waypoint x="390" y="645" />
+        <di:waypoint x="445" y="645" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F06_di" bpmnElement="F06">
+        <di:waypoint x="470" y="620" />
+        <di:waypoint x="470" y="515" />
+        <di:waypoint x="390" y="515" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="476" y="560" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F07_di" bpmnElement="F07">
+        <di:waypoint x="495" y="645" />
+        <di:waypoint x="530" y="645" />
+        <di:waypoint x="530" y="255" />
+        <di:waypoint x="570" y="255" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="536" y="598" width="16" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F08_di" bpmnElement="F08">
+        <di:waypoint x="630" y="295" />
+        <di:waypoint x="630" y="605" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F09_di" bpmnElement="F09">
+        <di:waypoint x="690" y="645" />
+        <di:waypoint x="745" y="645" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="770" y="620" />
+        <di:waypoint x="770" y="255" />
+        <di:waypoint x="690" y="255" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="776" y="560" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="795" y="645" />
+        <di:waypoint x="830" y="645" />
+        <di:waypoint x="830" y="385" />
+        <di:waypoint x="870" y="385" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="836" y="598" width="16" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="990" y="385" />
+        <di:waypoint x="1045" y="385" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="1070" y="360" />
+        <di:waypoint x="1070" y="125" />
+        <di:waypoint x="1150" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="1070" y="410" />
+        <di:waypoint x="1070" y="775" />
+        <di:waypoint x="1150" y="775" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="1270" y="775" />
+        <di:waypoint x="1332" y="775" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16">
+        <di:waypoint x="1210" y="165" />
+        <di:waypoint x="1210" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F17_di" bpmnElement="F17">
+        <di:waypoint x="1270" y="255" />
+        <di:waypoint x="1325" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F18_di" bpmnElement="F18">
+        <di:waypoint x="1375" y="255" />
+        <di:waypoint x="1440" y="255" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1400" y="237" width="16" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F19_di" bpmnElement="F19">
+        <di:waypoint x="1350" y="280" />
+        <di:waypoint x="1350" y="367" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1356" y="312" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F20_di" bpmnElement="F20">
+        <di:waypoint x="1560" y="255" />
+        <di:waypoint x="1622" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Nota_Previa_di" bpmnElement="Nota_Previa">
+        <dc:Bounds x="130" y="870" width="560" height="56" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
